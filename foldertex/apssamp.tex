@@ -1,0 +1,430 @@
+% ****** Start of file apssamp.tex ******
+%
+%   This file is part of the APS files in the REVTeX 4.2 distribution.
+%   Version 4.2a of REVTeX, December 2014
+%
+%   Copyright (c) 2014 The American Physical Society.
+%
+%   See the REVTeX 4 README file for restrictions and more information.
+%
+% TeX'ing this file requires that you have AMS-LaTeX 2.0 installed
+% as well as the rest of the prerequisites for REVTeX 4.2
+%
+% See the REVTeX 4 README file
+% It also requires running BibTeX. The commands are as follows:
+%
+%  1)  latex apssamp.tex
+%  2)  bibtex apssamp
+%  3)  latex apssamp.tex
+%  4)  latex apssamp.tex
+%
+\documentclass[%
+ reprint,
+%superscriptaddress,
+%groupedaddress,
+%unsortedaddress,
+%runinaddress,
+%frontmatterverbose, 
+%preprint,
+%preprintnumbers,
+%nofootinbib,
+%nobibnotes,
+%bibnotes,
+ amsmath,amssymb,
+ aps,
+%pra,
+%prb,
+%rmp,
+%prstab,
+%prstper,
+%floatfix,
+]{revtex4-2}
+
+\usepackage{graphicx}% Include figure files
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{bm}% bold math
+%\usepackage{hyperref}% add hypertext capabilities
+%\usepackage[mathlines]{lineno}% Enable numbering of text and display math
+%\linenumbers\relax % Commence numbering lines
+
+%\usepackage[showframe,%Uncomment any one of the following lines to test 
+%%scale=0.7, marginratio={1:1, 2:3}, ignoreall,% default settings
+%%text={7in,10in},centering,
+%%margin=1.5in,
+%%total={6.5in,8.75in}, top=1.2in, left=0.9in, includefoot,
+%%height=10in,a5paper,hmargin={3cm,0.8in},
+%]{geometry}
+
+\begin{document}
+
+\preprint{APS/123-QED}
+
+\title{Phd Project}% Force line breaks with \\
+\thanks{A footnote to the article title}%
+
+\author{Maximiliano Bernal Santibañez}
+ \altaffiliation[Also at ]{Departamento de Física Universidad de Chile.}%Lines break automatically or can be forced with \\
+\author{Felipe Barra}%
+\author{Jose Mondaca}
+ \email{Second.Author@institution.edu}
+\affiliation{%
+ Authors' institution and/or address
+}%
+
+\date{\today}% It is always \today, today,
+             %  but any date may be explicitly specified
+
+\begin{abstract} 
+In this manuscript i write the relevant information about my phd project.
+\end{abstract}
+
+%\keywords{Suggested keywords}%Use showkeys class option if keyword
+                              %display desired
+\maketitle
+
+%\tableofcontents
+
+\section{\label{sec:level1}Definitions and notations}
+Let $\mathcal{Y}$ be the phase space of the memory, where each phase space points
+$y \in \mathcal{Y}$ represents a physical state of the memory, and let $\mathcal{M}$ the set of logical states of the memory. 
+To relate the physical states to the logical states we define subspaces $\mathcal{Y}_M \subset \mathcal{Y}$ 
+for each logical state $M \in \mathcal{M}$, such that the physical states $y \in \mathcal{Y}_M$ are those that represent the logical state $M$.
+The subspaces $\mathcal{Y}_M$ are disjoint and their union is the whole phase space $\mathcal{Y}$,
+i.e. $\mathcal{Y} = \bigcup_{M \in \mathcal{M}} \mathcal{Y}_M$ and $\mathcal{Y}_M \cap \mathcal{Y}_{M'} = \emptyset$ for $M \neq M'$.
+
+We consider probabibility distributions over the phase space $\mathcal{Y}$, which we denote by $p(y)$, 
+and probability distributions over the logical states $\mathcal{M}$, which we denote by $P[M]$.
+Such that the probability of finding the memory in a logical state $M$ is given by
+
+\begin{equation*}
+  P[M] = \int_{\mathcal{Y}_M} dy p(y).
+\end{equation*}
+
+The probability distribution of $y$ under the condition $M$ is given by
+
+\begin{equation*}
+  p(y|M) = \begin{cases}
+    \frac{p(y)}{P[M]} & \text{if } y \in \mathcal{Y}_M,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation*}
+
+With this definitions is important to make the distinction 
+between the Shannon Physical entropy and the logical entropy of the states.
+The Shannon entropy of the physical states is given by
+
+\begin{equation*}
+  S(\mathcal{Y}) = - \int_{\mathcal{Y}} dy p(y) \ln p(y),
+ \end{equation*} 
+meanwhile, the logical entropy of the logical states is given by
+
+\begin{equation*}
+  H(\mathcal{M}) = - \sum_{M \in \mathcal{M}} P[M] \ln P[M].
+\end{equation*}
+
+The conditional Shannon entropy of the physical states
+inside $\mathcal{Y}_M$ is given by
+
+\begin{equation*}
+  S(\mathcal{Y}|M) = - \int_{\mathcal{Y}_M} dy p(y|M) \ln p(y|M),
+\end{equation*}
+whose ensemble average over the logical states is given by
+
+\begin{equation*}
+  S(\mathcal{Y}|\mathcal{M}) = \sum_{M \in \mathcal{M}} P[M] S(\mathcal{Y}|M).
+\end{equation*}
+
+\subsection{\label{sec:computational} Logical Reversibility}
+A computational process is a map $\hat{C}: \mathcal{M} \to \mathcal{M}'$, 
+where the set $\mathcal{M}$ contains the input logical states and the set $\mathcal{M}'$ contains the output logical states. 
+The logical reversibility of a computational process is defined as follows:
+A computational process $\hat{C}$ is logically reversible if and only if it is a bijection,
+i.e. for each output logical state $M' \in \mathcal{M}'$ there exists a unique input logical state $M \in \mathcal{M}$.
+
+If the computation is logically irreversible, the logical entropy states
+is decreased:
+
+\begin{equation*}
+    H(\mathcal{M}') < H(\mathcal{M}),
+\end{equation*}
+for logically irreversible computations we have $\Delta H \geq 0$ and for logically reversible computations we have $\Delta H = 0$.
+
+\subsection{\label{sec:level2}Coarse graining of a memory}
+We cosnider physical discrete states $i$ with probability $p_i$, such that the temporal evolution of the system is
+
+\begin{equation*}
+  d_t p(i) = \sum_j K_{ij} p(j) = \sum_{j\neq i} (W_{ij}p(j) - W_{ji}p(i)),
+\end{equation*}
+with the transition rates $W_{ij}$ and the rate matrix $K_{ij} = W_{ij}, i \neq j$ and $K_{ii} = -\sum_{j\neq i} W_{ij}$. The physical transitions rates satisfy
+
+\begin{equation*}
+     W_{ij}(t) = k_{ij} \omega_{ij}(t)\exp\left(-\frac{1}{2}A_{ij}(t)\right),
+\end{equation*}
+with $k_{ij} = 1$ if the transition is allowed and $k_{ij} = 0$ if it is not allowed. 
+$\omega_{ij}(t)$ is the symmetric part of the transition rates and $A_{ij}(t)$ 
+is the antisymmetric part of the transition rates, 
+which is related to the thermodynamic forces.
+
+The logical states $M$ are defined as a coarse graining of the physical states $i$, such that each logical state $M$ is a set of physical states $i \in \mathcal{Y}_M$.
+
+\begin{equation*}
+  P[M] = \sum_{i \in \mathcal{Y}_M} p(i),
+\end{equation*}
+and the conditional probability of the physical states $i$ given the logical state $M$ is
+
+\begin{equation*}
+  p(i|M) = \begin{cases}
+    \frac{p(i)}{P[M]} & \text{if } i \in \mathcal{Y}_M,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation*}
+
+\subsubsection{Coarse grained dynamics}
+To initialize the coarse graining we start with the temporal derivate of $p(i)$
+
+\begin{equation*}
+  d_t p(i) = \dot{P}[M] p(i|M) + P[M] d_t p(i|M),
+  \end{equation*}
+if we sum over all the physical states $i \in \mathcal{Y}_M$ we get
+
+\begin{equation*}
+  d_t P[M] = \sum_{i \in \mathcal{Y}_M} d_t p(i) = \sum_{i \in \mathcal{Y}_M} \sum_j K_{ij} p(j), 
+\end{equation*}
+if we consider $j \in \mathcal{Y}_{M'}$ we can write
+\begin{align*}
+  d_t P[M] &  = \sum_{M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M') P[M'], \\
+  & = \sum_{M'}P[M'] \left(  \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M') \right), \\
+  & = \sum_{M'} K_{MM'} P[M'],
+\end{align*}
+with the coarse grained matrix
+
+\begin{equation*}
+  K_{MM'} = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M').
+\end{equation*}
+
+
+\subsection{Balance of energy and entropy in a memory}
+We study the entropy using the probabilities of the memory states
+
+\begin{equation*}
+  S =  \sum_{M \in \mathcal{M}} (s_{\mathcal{Y}}[M] -\ln P[M])P[M],
+\end{equation*}
+and the internal entropy of the logical states is given by
+
+\begin{equation*}
+  s_{\mathcal{Y}}[M] = \sum_{i \in \mathcal{Y}_{M}}(s(i) - \ln p(i|M))p(i|M).
+\end{equation*}
+
+Is important to note one of the terms is the logical entropy of the memory, 
+then the entropy of the system can be written as
+
+\begin{equation*}
+   S = H + \sum_{M \in \mathcal{M}} s_{\mathcal{Y}}[M] P[M],
+\end{equation*}
+and if $s(i)=0$ for all $i$, then we recover
+
+\begin{equation*}
+  S(\mathcal{Y}) = H(\mathcal{M}) + S(\mathcal{Y}|\mathcal{M}). 
+\end{equation*}
+
+The temporal evolution of the entropy can be decomposed as
+
+\begin{align*}
+  d_t S & = d_t H + d_t S(\mathcal{Y}|\mathcal{M}) \\
+  d_t S & = d_t H + \sum_{M \in \mathcal{M}} d_t s_{\mathcal{Y}}[M] P[M] + \sum_{M \in \mathcal{M}} s_{\mathcal{Y}}[M] d_t P[M].
+\end{align*}
+
+The temporal evolution of the logical entropy is given by
+
+\begin{align*}
+  d_t H & = - \sum_{M \in \mathcal{M}} d_t P[M] \ln P[M], \\
+  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} K_{MM'} P[M'] \ln P[M], \\
+  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M') P[M'] \ln P[M], \\
+  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij}p(j) \ln P[M], \\
+  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}} K_{ij}p(j) \ln P[M], \\
+\end{align*}
+if we separate the sum over $j$ using the definition of $K_{ii}$ and $W_{ij}$ we get
+
+\begin{equation*}
+  d_t H = - \sum_{M \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \neq i} (W_{ij}p(j) - W_{ji}p(i)) \ln P[M].
+\end{equation*}
+
+And finally we can write the temporal evolution of the logical entropy as
+
+\begin{equation}
+  d_t H = - \sum_{M \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \neq i} (W_{ij}p(j) - W_{ji}p(i)) \ln \left( \sum_{i \in \mathcal{Y}_{M}} p(i) \right).
+  \label{eqsec2:logical_entropy_evolution}
+\end{equation}
+(This is important because now, we can applied a restriction with this evolution).
+
+The temporal evolution of the conditional entropy is given by
+
+\begin{equation*}
+   \sum_{M \in \mathcal{M}} d_t s_{\mathcal{Y}}[M] P[M] = \sum_{M \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} d_t p(i|M) \ln p(i|M)P[M],
+\end{equation*}
+then, the contribution of the conditional entropy to the temporal evolution of the total entropy is given by
+
+\begin{align*}
+  d_t S(\mathcal{Y}|\mathcal{M}) &= \sum_{M \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} d_t p(i|M) \ln p(i|M)P[M] \\
+       & + \sum_{M \in \mathcal{M}} s_{\mathcal{Y}}[M] d_t P[M].
+\end{align*}
+
+
+\subsection{Equivalence with thermodynamic coarse  graining of Esposito}
+Building the correspondence between the coarse graining of the memory and the coarse graining of Esposito, we start with the entropy production
+rate of the physical states
+
+\begin{equation*}
+  \dot{\sigma} = \sum_{i,j}K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)} \geq 0.
+\end{equation*}
+
+We will separate the sum over $i$ and $j$ into the sum over the logical states $M$ and $M'$, 
+and the sum over the physical states $i \in \mathcal{Y}_M$ and $j \in \mathcal{Y}_{M'}$, 
+then we can write
+
+\begin{align*}
+  \dot{\sigma} & = \sum_{M=M'} \sum_{i,j\in \mathcal{Y}_M}  K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)}\\
+  & + \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)}.
+\end{align*}
+
+We do the change of variables $p(i) = P[M] p(i|M)$ y $p(j) = P[M'] p(j|M')$, 
+for states of the same logical state $M = M'$, we have
+\begin{equation*}
+  \frac{K_{ij} p(j)}{K_{ji} p(i)} = \frac{K_{ij} P[M] p(j|M)}{K_{ji} P[M] p(i|M)} = \frac{K_{ij}  p(j|M)}{K_{ji}  p(i|M)}.
+\end{equation*}
+
+Then, we have that the first term of the entropy production rate is given by
+
+\begin{align*}
+& \sum_{M=M'} \sum_{i,j\in \mathcal{Y}_M}  K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)} =  \\
+& \sum_{M=M'} P[M] \sum_{i,j\in \mathcal{Y}_M}  K_{ij}p(j|M) \ln \frac{K_{ij} p(j|M)}{K_{ji} p(i|M)} = \dot{\sigma}^{(2)},
+\end{align*}  
+is the internal entropy production rate of the logical states.
+\\
+For the second term of the entropy production rate, we define the conditional probability
+\begin{equation*}
+  f_{i, j} = \frac{K_{ij} p(j|M')}{K_{MM'} },
+\end{equation*}
+which represents the probability of transitioning from a physical state $j \in \mathcal{Y}_{M'}$ to a physical state $i \in \mathcal{Y}_M$,
+given that the memory changes from state $M'$ to $M$. Such that
+
+\begin{equation*}
+  \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i, j} = 1.
+\end{equation*}
+
+And 
+
+\begin{align*}
+  & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)}\\
+   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij}p(j|M')P[M'] \ln \frac{K_{ij} p(j|M')P[M']}{K_{ji} p(i|M)P[M]}\\
+   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}K_{MM'}P[M'] \ln \frac{K_{MM'}f_{i,j}P[M']}{K_{M'M}f_{j,i}P[M]}.\\
+\end{align*}
+
+We can separate the logarithm into two terms, one that depends on the conditional probability $f_{i,j}$ 
+and another that depends on the coarse grained transition rates $K_{MM'}$ and the logical probabilities $P[M]$:
+
+\begin{equation*}
+  \ln \frac{K_{MM'}f_{i,j}P[M']}{K_{M'M}f_{j,i}P[M]} = \ln \frac{K_{MM'}P[M']}{K_{M'M}P[M]} + \ln \frac{f_{i,j}}{f_{j,i}}.
+\end{equation*}
+
+finally,
+
+\begin{align*}
+   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}K_{MM'}P[M'] \ln \frac{K_{MM'}f_{i,j}P[M']}{K_{M'M}f_{j,i}P[M]}.\\
+  & = \sum_{M\neq M'} K_{MM'}P[M'] \ln \frac{K_{MM'}P[M']}{K_{M'M}P[M]} \\
+  & + \sum_{M\neq M'}K_{MM'}P[M']  \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}\ln \frac{f_{i,j}}{f_{j,i}}.\\
+  \end{align*}
+
+  The first term is the coarse grained entropy production rate of the logical states, 
+  and the second term is the internal entropy production rate of the physical states during a transition between logical states.
+  If we define the Kullback-Leibler divergence between the conditional probabilities $f_{i,j}$ and $f_{j,i}$ as
+
+\begin{equation*}
+  D[M,M'] = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}\ln \frac{f_{i,j}}{f_{j,i}} \geq 0  \hspace{1mm}(M\neq M'),
+\end{equation*}
+
+We can write the total entropy production rate as
+
+\begin{align*}
+  \dot{\sigma} & = \sum_{M=M'} P[M] \sum_{i,j\in \mathcal{Y}_M}  K_{ij}p(j|M) \ln \frac{K_{ij} p(j|M)}{K_{ji} p(i|M)}\\
+  & + \sum_{M\neq M'} K_{MM'}P[M'] \ln \frac{K_{MM'}P[M']}{K_{M'M}P[M]} \\
+  & + \sum_{M\neq M'}K_{MM'}P[M'] D[M,M']\\
+  & = \dot{\sigma}^{(2)} + \dot{\sigma}^{(1)} + \dot{\sigma}^{(3)}.
+\end{align*}
+
+\subsection{Physical thermodynamics quantities}
+From classical thermodynamics we have the temporal evolution of the entropy of the system given by
+
+\begin{equation*}
+  d_t S - \beta \dot{Q} = \dot{\sigma} \geq 0,
+\end{equation*}
+with the entropy production rate $\dot{\sigma}$ and the heat flow $\dot{Q}$
+
+\begin{equation*}
+  \dot{\sigma} = \frac{1}{2}\sum_{i,j} (W_{ij} p(j)-W_{ji} p(i)) \ln \frac{W_{ij} p(j)}{W_{ji} p(i)} \geq 0, 
+\end{equation*}
+
+\begin{equation*}
+  d_{t}p(i) = \sum_{j} (W_{ij} p(j)-W_{ji} p(i)). 
+\end{equation*}
+
+If we want to minimize the entropy production of a system we have to integrate the entropy production rate over time $\tau$, and we can write the total entropy production as
+
+\begin{equation*}
+  \Sigma = \int_0^\tau dt \dot{\sigma},
+\end{equation*}
+
+but let suppose we only have acces to the logical states of the system, and we want to minimize the entropy production of the system, 
+then we can integrate the coarse grained entropy production rate over time $\tau$, 
+and we can write the total coarse grained entropy production as
+
+\begin{equation*}
+  \Sigma^{(1)} = \int_0^\tau dt \dot{\sigma}^{(1)}.
+\end{equation*}
+
+But, we need to satisfy the following constrains, first, the temporal evolution
+of the probability distribution of the physical states, and second,
+we need to satisfy the total logical entropy of the operation, which is
+
+\begin{equation*}
+  \Delta H = H(\mathcal{M}') - H(\mathcal{M}) = \int_0^\tau dt d_t H.
+\end{equation*}
+
+
+
+\begin{equation*}
+  K_{MM'} = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M').
+\end{equation*}
+
+We can write the dynamical activity
+
+\section{Cross-referencing}
+
+
+\section{Floats: Figures, Tables, Videos, etc.}
+
+\begin{acknowledgments}
+We wish to acknowledge 
+\end{acknowledgments}
+
+\appendix
+
+\section{Appendixes}
+
+\section{A little more on appendixes}
+
+
+
+\subsection{\label{app:subsec}A subsection in an appendix}
+
+% The \nocite command causes all entries in a bibliography to be printed out
+% whether or not they are actually referenced in the text. This is appropriate
+% for the sample file to show the different styles of references, but authors
+% most likely will not want to use it.
+\nocite{*}
+
+\bibliography{apssamp}% Produces the bibliography via BibTeX.
+
+\end{document}
+%
+% ****** End of file apssamp.tex ******
