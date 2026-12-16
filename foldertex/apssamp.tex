@@ -153,9 +153,9 @@ for logically irreversible computations we have $\Delta H \geq 0$ and for logica
 We cosnider physical discrete states $i$ with probability $p_i$, such that the temporal evolution of the system is
 
 \begin{equation*}
-  d_t p(i) = \sum_j K_{ij} p(j) = \sum_{j\neq i} (W_{ij}p(j) - W_{ji}p(i)),
+  d_t p(i) = \sum_j \bar{W}_{ij} p(j) = \sum_{j\neq i} (W_{ij}p(j) - W_{ji}p(i)),
 \end{equation*}
-with the transition rates $W_{ij}$ and the rate matrix $K_{ij} = W_{ij}, i \neq j$ and $K_{ii} = -\sum_{j\neq i} W_{ij}$. The physical transitions rates satisfy
+with the transition rates $W_{ij}$ and the rate matrix $\bar{W}_{ij} = W_{ij}, i \neq j$ and $\bar{W}_{ii} = -\sum_{j\neq i} W_{ij}$. The physical transitions rates satisfy
 
 \begin{equation*}
      W_{ij}(t) = k_{ij} \omega_{ij}(t)\exp\left(-\frac{1}{2}A_{ij}(t)\right),
@@ -188,18 +188,18 @@ To initialize the coarse graining we start with the temporal derivate of $p(i)$
 if we sum over all the physical states $i \in \mathcal{Y}_M$ we get
 
 \begin{equation*}
-  d_t P[M] = \sum_{i \in \mathcal{Y}_M} d_t p(i) = \sum_{i \in \mathcal{Y}_M} \sum_j K_{ij} p(j), 
+  d_t P[M] = \sum_{i \in \mathcal{Y}_M} d_t p(i) = \sum_{i \in \mathcal{Y}_M} \sum_j \bar{W}_{ij} p(j), 
 \end{equation*}
 if we consider $j \in \mathcal{Y}_{M'}$ we can write
 \begin{align*}
-  d_t P[M] &  = \sum_{M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M') P[M'], \\
-  & = \sum_{M'}P[M'] \left(  \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M') \right), \\
-  & = \sum_{M'} K_{MM'} P[M'],
+  d_t P[M] &  = \sum_{M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \bar{W}_{ij} p(j|M') P[M'], \\
+  & = \sum_{M'}P[M'] \left(  \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \bar{W}_{ij} p(j|M') \right), \\
+  & = \sum_{M'} \bar{V}_{MM'} P[M'],
 \end{align*}
 with the coarse grained matrix
 
 \begin{equation*}
-  K_{MM'} = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M').
+  \bar{V}_{MM'} = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \bar{W}_{ij} p(j|M').
 \end{equation*}
 
 
@@ -238,12 +238,12 @@ The temporal evolution of the logical entropy is given by
 
 \begin{align*}
   d_t H & = - \sum_{M \in \mathcal{M}} d_t P[M] \ln P[M], \\
-  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} K_{MM'} P[M'] \ln P[M], \\
-  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M') P[M'] \ln P[M], \\
-  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij}p(j) \ln P[M], \\
-  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}} K_{ij}p(j) \ln P[M], \\
+  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} \bar{V}_{MM'} P[M'] \ln P[M], \\
+  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \bar{W}_{ij} p(j|M') P[M'] \ln P[M], \\
+  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{M' \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \bar{W}_{ij}p(j) \ln P[M], \\
+  d_t H & = - \sum_{M \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}} \bar{W}_{ij}p(j) \ln P[M], \\
 \end{align*}
-if we separate the sum over $j$ using the definition of $K_{ii}$ and $W_{ij}$ we get
+if we separate the sum over $j$ using the definition of $\bar{W}_{ii}$ and $\bar{W}_{ij}$ we get
 
 \begin{equation*}
   d_t H = - \sum_{M \in \mathcal{M}} \sum_{i \in \mathcal{Y}_M} \sum_{j \neq i} (W_{ij}p(j) - W_{ji}p(i)) \ln P[M].
@@ -275,7 +275,7 @@ Building the correspondence between the coarse graining of the memory and the co
 rate of the physical states
 
 \begin{equation*}
-  \dot{\sigma} = \sum_{i,j}K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)} \geq 0.
+  \dot{\sigma} = \sum_{i,j} W_{ij}p(j) \ln \frac{W_{ij} p(j)}{W_{ji} p(i)} \geq 0.
 \end{equation*}
 
 We will separate the sum over $i$ and $j$ into the sum over the logical states $M$ and $M'$, 
@@ -283,27 +283,27 @@ and the sum over the physical states $i \in \mathcal{Y}_M$ and $j \in \mathcal{Y
 then we can write
 
 \begin{align*}
-  \dot{\sigma} & = \sum_{M=M'} \sum_{i,j\in \mathcal{Y}_M}  K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)}\\
-  & + \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)}.
+  \dot{\sigma} & = \sum_{M=M'} \sum_{i,j\in \mathcal{Y}_M}  W_{ij}p(j) \ln \frac{W_{ij} p(j)}{W_{ji} p(i)}\\
+  & + \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} W_{ij}p(j) \ln \frac{W_{ij} p(j)}{W_{ji} p(i)}.
 \end{align*}
 
 We do the change of variables $p(i) = P[M] p(i|M)$ y $p(j) = P[M'] p(j|M')$, 
 for states of the same logical state $M = M'$, we have
 \begin{equation*}
-  \frac{K_{ij} p(j)}{K_{ji} p(i)} = \frac{K_{ij} P[M] p(j|M)}{K_{ji} P[M] p(i|M)} = \frac{K_{ij}  p(j|M)}{K_{ji}  p(i|M)}.
+  \frac{W_{ij} p(j)}{W_{ji} p(i)} = \frac{W_{ij} P[M] p(j|M)}{W_{ji} P[M] p(i|M)} = \frac{W_{ij}  p(j|M)}{W_{ji}  p(i|M)}.
 \end{equation*}
 
 Then, we have that the first term of the entropy production rate is given by
 
 \begin{align*}
-& \sum_{M=M'} \sum_{i,j\in \mathcal{Y}_M}  K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)} =  \\
-& \sum_{M=M'} P[M] \sum_{i,j\in \mathcal{Y}_M}  K_{ij}p(j|M) \ln \frac{K_{ij} p(j|M)}{K_{ji} p(i|M)} = \dot{\sigma}^{(2)},
+& \sum_{M=M'} \sum_{i,j\in \mathcal{Y}_M}  W_{ij}p(j) \ln \frac{W_{ij} p(j)}{W_{ji} p(i)} =  \\
+& \sum_{M=M'} P[M] \sum_{i,j\in \mathcal{Y}_M}  W_{ij}p(j|M) \ln \frac{W_{ij} p(j|M)}{W_{ji} p(i|M)} = \dot{\sigma}^{(2)},
 \end{align*}  
 is the internal entropy production rate of the logical states.
 \\
 For the second term of the entropy production rate, we define the conditional probability
 \begin{equation*}
-  f_{i, j} = \frac{K_{ij} p(j|M')}{K_{MM'} },
+  f_{i, j} = \frac{W_{ij} p(j|M')}{W_{MM'} },
 \end{equation*}
 which represents the probability of transitioning from a physical state $j \in \mathcal{Y}_{M'}$ to a physical state $i \in \mathcal{Y}_M$,
 given that the memory changes from state $M'$ to $M$. Such that
@@ -315,24 +315,24 @@ given that the memory changes from state $M'$ to $M$. Such that
 And 
 
 \begin{align*}
-  & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij}p(j) \ln \frac{K_{ij} p(j)}{K_{ji} p(i)}\\
-   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij}p(j|M')P[M'] \ln \frac{K_{ij} p(j|M')P[M']}{K_{ji} p(i|M)P[M]}\\
-   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}K_{MM'}P[M'] \ln \frac{K_{MM'}f_{i,j}P[M']}{K_{M'M}f_{j,i}P[M]}.\\
+  & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} W_{ij}p(j) \ln \frac{W_{ij} p(j)}{W_{ji} p(i)}\\
+   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} W_{ij}p(j|M')P[M'] \ln \frac{W_{ij} p(j|M')P[M']}{W_{ji} p(i|M)P[M]}\\
+   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}W_{MM'}P[M'] \ln \frac{W_{MM'}f_{i,j}P[M']}{W_{M'M}f_{j,i}P[M]}.\\
 \end{align*}
 
 We can separate the logarithm into two terms, one that depends on the conditional probability $f_{i,j}$ 
-and another that depends on the coarse grained transition rates $K_{MM'}$ and the logical probabilities $P[M]$:
+and another that depends on the coarse grained transition rates $V_{MM'}$ and the logical probabilities $P[M]$:
 
 \begin{equation*}
-  \ln \frac{K_{MM'}f_{i,j}P[M']}{K_{M'M}f_{j,i}P[M]} = \ln \frac{K_{MM'}P[M']}{K_{M'M}P[M]} + \ln \frac{f_{i,j}}{f_{j,i}}.
+  \ln \frac{V_{MM'}f_{i,j}P[M']}{V_{M'M}f_{j,i}P[M]} = \ln \frac{V_{MM'}P[M']}{V_{M'M}P[M]} + \ln \frac{f_{i,j}}{f_{j,i}}.
 \end{equation*}
 
 finally,
 
 \begin{align*}
-   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}K_{MM'}P[M'] \ln \frac{K_{MM'}f_{i,j}P[M']}{K_{M'M}f_{j,i}P[M]}.\\
-  & = \sum_{M\neq M'} K_{MM'}P[M'] \ln \frac{K_{MM'}P[M']}{K_{M'M}P[M]} \\
-  & + \sum_{M\neq M'}K_{MM'}P[M']  \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}\ln \frac{f_{i,j}}{f_{j,i}}.\\
+   & \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}V_{MM'}P[M'] \ln \frac{V_{MM'}f_{i,j}P[M']}{V_{M'M}f_{j,i}P[M]}.\\
+  & = \sum_{M\neq M'} V_{MM'}P[M'] \ln \frac{V_{MM'}P[M']}{V_{M'M}P[M]} \\
+  & + \sum_{M\neq M'}V_{MM'}P[M']  \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} f_{i,j}\ln \frac{f_{i,j}}{f_{j,i}}.\\
   \end{align*}
 
   The first term is the coarse grained entropy production rate of the logical states, 
@@ -346,9 +346,9 @@ finally,
 We can write the total entropy production rate as
 
 \begin{align*}
-  \dot{\sigma} & = \sum_{M=M'} P[M] \sum_{i,j\in \mathcal{Y}_M}  K_{ij}p(j|M) \ln \frac{K_{ij} p(j|M)}{K_{ji} p(i|M)}\\
-  & + \sum_{M\neq M'} K_{MM'}P[M'] \ln \frac{K_{MM'}P[M']}{K_{M'M}P[M]} \\
-  & + \sum_{M\neq M'}K_{MM'}P[M'] D[M,M']\\
+  \dot{\sigma} & = \sum_{M=M'} P[M] \sum_{i,j\in \mathcal{Y}_M}  W_{ij}p(j|M) \ln \frac{W_{ij} p(j|M)}{W_{ji} p(i|M)}\\
+  & + \sum_{M\neq M'} V_{MM'}P[M'] \ln \frac{V_{MM'}P[M']}{V_{M'M}P[M]} \\
+  & + \sum_{M\neq M'}V_{MM'}P[M'] D[M,M']\\
   & = \dot{\sigma}^{(2)} + \dot{\sigma}^{(1)} + \dot{\sigma}^{(3)}.
 \end{align*}
 
@@ -382,21 +382,233 @@ and we can write the total coarse grained entropy production as
   \Sigma^{(1)} = \int_0^\tau dt \dot{\sigma}^{(1)}.
 \end{equation*}
 
+This entropy production can be written in terms of the coarse grained transition rates $V_{MM'}$ 
+and the logical probabilities $P[M]$ as
+
+\begin{equation*}
+  \Sigma^{(1)} = \int_{0}^{\tau} \sum_{M,M'} V_{MM'} P[M'] \ln \frac{V_{MM'}P[M']}{V_{M'M}P[M]}dt.
+\end{equation*}
+(just for mental recordatory, this sum takes values $M \neq M'$ because the term $M = M'$ is zero).
+
+\begin{equation*}
+  K_{MM'} = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} W_{ij} p(j|M').
+\end{equation*}
+
+
 But, we need to satisfy the following constrains, first, the temporal evolution
 of the probability distribution of the physical states, and second,
-we need to satisfy the total logical entropy of the operation, which is
+we need to satisfy a specific form of the coarse grained transition rates $V_{MM'}$, if we 
+use the change of variables 
 
 \begin{equation*}
-  \Delta H = H(\mathcal{M}') - H(\mathcal{M}) = \int_0^\tau dt d_t H.
+  A_{i,j} = 2C_{i,j} + \ln \frac{p(i)}{p(j)},
+\end{equation*}
+so, we find the constraints
+
+\begin{align*}
+  d_{t}p(i) & = \sum_{j\neq i} (W_{ij} p(j)-W_{ji} p(i))  \\
+ & = \sum_{j\neq i} (\omega_{ij} e^{C_{ij}} \sqrt{p(i) p(j)} -\omega_{ji} e^{-C_{ji}} \sqrt{p(i) p(j)}), \\
+   & = 2\sum_{j\neq i} (\omega_{ij} \sqrt{p(i) p(j)} \sinh(C_{ij})).
+\end{align*}
+
+And the coarse grained transition rates are given by
+
+\begin{equation*}
+  V^{*}[MM'] = \frac{1}{P[M']}\sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \omega_{ij} e^{C_{ij}} \sqrt{p(i) p(j)}.
+\end{equation*}
+
+(¿Define a dynamical activity coarse grain?)
+
+\subsection{Physical Constraints}
+There are many constraints that we can impose to the system, we will start with the
+simplest one, we have to consider the dynamical activity of the system, which is defined as
+
+\begin{align*}
+  \chi & = \frac{1}{2}\sum_{i,j} (W_{ij} p(j)+W_{ji} p(i)),\\
+  & = \sum_{M,M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} (W_{ij} p(j)+W_{ji} p(i)),\\
+  & = \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}}(W_{ij} p(j|M')P[M'] + W_{ji} p(i|M)P[M])\\
+  & + \sum_{M=M'} \sum_{i,j \in \mathcal{Y}_M} (W_{ij} p(j) + W_{ji} p(i)),\\
+  & = \sum_{M\neq M'} V_{MM'} P[M'] + \sum_{M=M'} \sum_{i,j \in \mathcal{Y}_M} (W_{ij} p(j) + W_{ji} p(i)),\\
+  & = \chi^{(1)} + \chi^{(2)}.
+  \label{eq:dynamicalactivity}
+\end{align*}
+
+We find a contribution for the coarse grained dynamical activity $\chi^{(1)}$ and a contribution for the internal dynamical activity $\chi^{(2)}$.
+We will impose a constraint on the coarse grained dynamical activity $\chi^{(1)}$ to be constant, and we will not impose any constraint on the internal dynamical activity $\chi^{(2)}$.
+
+The coarse grained transition rates are given by
+
+\begin{equation*}
+  V^{*}[MM'] = \frac{1}{P[M']}\sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \omega_{ij} e^{C_{ij}} \sqrt{p(i) p(j)},
+\end{equation*}
+and we can write the dynamical activity constraint as
+
+\begin{align*}
+  \chi^{(1)} & = \frac{1}{2}\sum_{M\neq M'} (V_{MM'} P[M'] + V_{M'M} P[M]) \\
+  & = \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \omega_{ij} \cosh(C_{ij}) \sqrt{p(i) p(j)}.
+\end{align*}
+
+In summary the constrains are given by the temporal evolution
+
+\begin{equation*}
+  d_{t}p(i) = 2\sum_{j} (\omega_{ij} \sqrt{p(i) p(j)} \sinh(C_{ij})),
+\end{equation*}
+the entropy production rate
+
+\begin{equation*}
+   \dot{\sigma} = 2\sum_{i\neq j} \omega_{ij} \sqrt{p(i) p(j)} \sinh(C_{ij}) C_{ij},
+\end{equation*}
+and the coarse grained dynamical activity
+\begin{align*}
+  \chi^{(1)} & = \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \omega_{ij} \cosh(C_{ij}) \sqrt{p(i) p(j)}.
+\end{align*}
+
+And finally we can write the Lagrangian as
+
+
+
+\begin{align*}
+  \mathcal{L} &  = \dot{\sigma} + \sum_{i} \lambda_i (d_{t}p(i) - 2\sum_{j} (\omega_{ij} \sqrt{p(i) p(j)} \sinh(C_{ij}))) {}\\
+  & + \mu_1 (\chi^{(1)} - \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \omega_{ij} \cosh(C_{ij}) \sqrt{p(i) p(j)}).
+\end{align*}
+
+We minimize the Lagrangian with respect to the variables $C_{ij}$, and the symmetric part $\omega_{ij}$ 
+that minimize the entropy production rate $\dot{\sigma}$, given the constraints of 
+the temporal evolution of the probability distribution $p(i)$ 
+and the coarse grained dynamical activity $\chi^{(1)}$.
+
+To minimize the Lagrangian we will consider first, the case $i \in \mathcal{Y}_M$,
+$j \in \mathcal{Y}_{M'}$, such that $M = M'$ and $i \neq j$.
+
+\begin{align*}
+  \frac{\delta}{\delta \omega_{ij}}  \implies & C_{ij}\sinh(C_{ij}) + (\lambda_i - \lambda_j) \sinh(C_{ij}) = 0,\\  
+  \frac{\delta}{\delta C_{ij}} \implies & (\sinh(C_{ij}) + C_{ij}\cosh(C_{ij})) + (\lambda_i  - \lambda_j)  \cosh(C_{ij}) = 0.
+\end{align*}
+
+(i think this equation will not end up being useful, 
+because we will not impose any constraint on the internal dynamical activity $\chi^{(2)}$,
+maybe is useful the restriction on the internal dynamical activity).
+
+\begin{equation*}
+  \chi^{(2)} = \sum_{M}\sum_{i,j \in \mathcal{Y}_{M}} \omega_{ij} \sqrt{p(i) p(j)} \cosh(C_{ij}) .
 \end{equation*}
 
 
+Now, if we consider the case $i \in \mathcal{Y}_M$, $j \in \mathcal{Y}_{M'}$, such that $M \neq M'$.
+\begin{align*}
+  \frac{\delta}{\delta \omega_{ij}}  \implies & C_{ij}\sinh(C_{ij}) + \mu_1 \cosh(C_{ij}) = (\lambda_j - \lambda_i) \sinh(C_{ij}) ,\\  
+  \frac{\delta}{\delta C_{ij}} \implies & ((\mu_1 + 1)\sinh(C_{ij}) + C_{ij}\cosh(C_{ij})) = (\lambda_j  - \lambda_i)  \cosh(C_{ij}) .
+\end{align*}
+
+This problem is bad, we need to add a condition of minimizing the internal entropy of the mesostate $\dot{\sigma}^{(2)}$,
+adding this constraint in the case $i \in \mathcal{Y}_M$,
+$j \in \mathcal{Y}_{M'}$, such that $M = M'$ and $i \neq j$, we will have.
+
+\begin{align*}
+  \frac{\delta}{\delta \omega_{ij}}  \implies & C_{ij}\sinh(C_{ij}) + \mu_2 \cosh(C_{ij}) = (\lambda_j - \lambda_i) \sinh(C_{ij}) ,\\  
+  \frac{\delta}{\delta C_{ij}} \implies & ((\mu_2 + 1)\sinh(C_{ij}) + C_{ij}\cosh(C_{ij})) = (\lambda_j  - \lambda_i)  \cosh(C_{ij}) .
+\end{align*}
+
+We can write the solution of the system of equations as
+
+\begin{align*}
+   \tanh^{2}(C_{ij}) & = \frac{\mu_1}{\mu_1 + 1} = q^{2}_{1} \hspace{1mm} (M \neq M'),\\
+    \tanh^{2}(C_{ij}) & = \frac{\mu_2}{\mu_2 + 1} = q^{2}_{2} \hspace{1mm} (M = M').
+\end{align*}
+
+
+
+\subsection{Wasserstein distance and optimal transport}
+The intuitive idea of optimal transport is to find the optimal way 
+to transform the probability distribution $\textbf{q}$ into the probability distribution $\textbf{p}$,
+minimizing the cost of the probability that is transported from $i$ to $j$. 
+If the cost of transporting probability from $i$ to $j$ is given by
+the distance over which the probability is transported, then the minimal cost is called the 
+Wasserstein distance. We start by considering a graph $\mathcal{G}(v,e)$ where $v$
+is the set of vertices and $e$ is the set of edges. This graph is described
+by the adjacency matrix $A_{ij}$, such that $A_{ij} = 1$ if there is an edge between $i$ and $j$, and $A_{ij} = 0$ otherwise.
+We define the graph distance $d_{G}(i,j)$ as the minimum number of edges between $i$ and $j$, 
+and we define the Wasserstein distance between two probability distributions $\textbf{p}$ and $\textbf{q}$ as
 
 \begin{equation*}
-  K_{MM'} = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} K_{ij} p(j|M').
+  W(\textbf{p},\textbf{q}) = \inf_{\pi \in \Pi(\textbf{p},\textbf{q})} \sum_{i,j} d_{G}(i,j) \pi_{ij},
+\end{equation*}
+where
+
+\begin{equation*}
+  \sum_{j} \pi_{ij} = p_i, \hspace{1mm} \sum_{i} \pi_{ij} = q_j, \hspace{1mm} \pi_{ij} \geq 0.
 \end{equation*}
 
-We can write the dynamical activity
+If we consider $\textbf{p} = \textbf{p}_{t+dt}$ and $\textbf{q} = \textbf{p}_{t}$, 
+then we can write the temporal evolution of the probability distribution as
+
+\begin{equation*}
+  d_{t}p(i)= \frac{p_{t+dt}(i) - p_{t}(i)}{dt} = \sum_{j} (\pi_{ij} - \pi_{ji}),
+\end{equation*}
+we can assume that $\pi_{ij}>0$ only if $A_{ij} = 1$, and we may thus identify
+
+\begin{equation*}
+  \pi_{ij} = W_{ij}p(j)dt,
+\end{equation*}
+and the diagonal elements
+
+\begin{equation*}
+  W_{ii} = \left( 1- \sum_{k\neq i}W_{ki}dt \right) p_{t}(i),
+\end{equation*}
+which is positive for sufficiently small $dt$. Then we can write the activity
+
+\begin{equation*}
+  \chi_{t} = \sum_{i, j\neq i} W_{ij}p(j) = \frac{1}{dt}\sum_{i,j\neq i}\pi_{ij} = \frac{d}{dt}\sum_{i,j}d_{G}(i,j)\pi_{ij}. 
+\end{equation*}
+
+Therefore, minimizing the dynamical activity is equivalent to find the Wasserstein distance, 
+which is
+
+\begin{equation*}
+   \chi^{*}_{t} = \frac{1}{dt} \mathcal{W}(\textbf{p}_{t},\textbf{p}_{t+dt}).
+\end{equation*}
+
+Minimizing the entropy production rate with the constraint of fixed dynamical activity  $\chi \geq \chi^{*}$,
+gives the entropy bound
+
+\begin{equation*}
+  \dot{\sigma}^{*} = 2\chi^{*} \arctan \left(\frac{\chi^{*}}{\chi}\right).
+\end{equation*}
+
+Instead of applying the constraint in the total dynamical activity $\chi$, 
+we can apply the constraint in the coarse grained dynamical activity $\chi^{(1)}$ and
+$\chi^{(2)}$. And we get the entropy bound
+
+\begin{align*}
+  \dot{\sigma}^{*}(\chi^{(1)}, \chi^{(2)}) & = 2\chi^{*(1)} \arctan \left(\frac{\chi^{*(1)}}{\chi^{(1)}}\right) \\
+  & + 2\chi^{*(2)} \arctan \left(\frac{\chi^{*(2)}}{\chi^{(2)}}\right),
+\end{align*}
+where
+
+\begin{align*}
+  & \chi = \chi^{(1)} + \chi^{(2)}, \\
+  &\chi^{*}  = \chi^{*(1)} + \chi^{*(2)}, \\
+  & \chi^{*(1)}  = \frac{1}{dt} \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \pi^{*}_{ij},\\
+  & \chi^{*(2)}  = \frac{1}{dt} \sum_{M=M'} \sum_{i,j \in \mathcal{Y}_M} \pi^{*}_{ij}.
+\end{align*}
+
+The new entropy bound can be written as
+
+\begin{align*}
+  \dot{\sigma}^{*}(\chi^{(1)}) &= 2\chi^{*(1)} \arctan \left(\frac{\chi^{*(1)}}{\chi^{(1)}}\right) \\
+  & + 2(\chi^{*} -\chi^{*(1)}) \arctan \left(\frac{(\chi^{*} -\chi^{*(1)}) }{(\chi - \chi^{(1)})}\right).
+\end{align*}
+
+For $\chi,\chi^{*},\chi^{*(1)}$ and $\chi^{*(2)}$ constants, we get
+
+\begin{equation*}
+  \dot{\sigma}^{*}(\chi^{(1)}) \geq \dot{\sigma}^{*} \hspace{2mm} \chi^{(1)} \in [0,\chi].
+\end{equation*}
+
+\textbf{Proof:}
+
+\subsection{Finite times}
+
 
 \section{Cross-referencing}
 
@@ -410,6 +622,41 @@ We wish to acknowledge
 \appendix
 
 \section{Appendixes}
+\subsection*{Proof of first bound of the rates}
+In this appendix we prove the first bound of the rates, starting by the equations 
+of the minimization with respect to the variables $C_{ij}$ and the symmetric part
+$\omega_{ij}$. If we consider the symmetric rates as
+
+\begin{align*}
+  \omega_{ij} & = \frac{\sqrt{1 - q^{2}_1}}{2q_1 dt} \frac{ \pi^{*}_{ij} + \pi^{*}_{ji} }{ \sqrt{p(i) p(j)}}, \hspace{5mm} M \neq M', \\
+ \omega_{ij} & = \frac{\sqrt{1 - q^{2}_2}}{2q_2 dt} \frac{ \pi^{*}_{ij} + \pi^{*}_{ji} }{ \sqrt{p(i) p(j)}}, \hspace{5mm} M = M'.
+\end{align*}
+
+From $\sinh(x) = \tanh(x)/(\sqrt{1 - \tanh^2(x)})$, $\cosh(x) = 1/\sqrt{1 - \tanh^2(x)}$, and $\tanh^{2}(C_ij) = q_{1}$ or $\tanh^{2}(C_ij) = q_{2}$.
+
+\begin{align*}
+  \chi^{(1)} & = \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \omega_{ij} \cosh(C_{ij}) \sqrt{p(i) p(j)} \\
+ & =  \frac{1}{ 2q_ {1}dt}\sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} (\pi^{*}_{ij} + \pi^{*}_{ji}) \\
+ & = \frac{1}{q_1}\chi^{*(1)}.
+\end{align*}
+
+Similarly, we get $\chi^{(2)} = \frac{1}{q_2}\chi^{*(2)}$.
+
+The entropy production rate is given by
+
+\begin{align*}
+  \dot{\sigma}^{*}(\chi^{(1)}, \chi^{(2)}) & = 2\sum_{M=M'} \sum_{i,j \in \mathcal{Y}_M} \omega_{ij} \sqrt{p(i) p(j)} \sinh(C_{ij}) C_{ij}, \\
+  & + 2\sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \omega_{ij} \sqrt{p(i) p(j)} \sinh(C_{ij}) C_{ij}, \\
+  & = 2\arctan{(q_1)}\frac{1}{dt}\sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \pi^{*}_{ij}, \\
+  & + 2\arctan{(q_2)}\frac{1}{dt}\sum_{M=M'} \sum_{i,j \in \mathcal{Y}_M}\pi^{*}_{ij}, 
+\end{align*}
+which is 
+
+\begin{align*}
+  \dot{\sigma}^{*}(\chi^{(1)}, \chi^{(2)}) & = 2\chi^{*(1)} \arctan{\left(\frac{\chi^{*(1)}}{\chi^{(1)}}\right)}\\
+  & + 2\chi^{*(2)}\arctan{\left(\frac{\chi^{*(2)}}{\chi^{(2)}}\right)}.
+\end{align*}
+
 
 \section{A little more on appendixes}
 
