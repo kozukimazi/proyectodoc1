@@ -572,7 +572,7 @@ Minimizing the entropy production rate with the constraint of fixed dynamical ac
 gives the entropy bound
 
 \begin{equation*}
-  \dot{\sigma}^{*} = 2\chi^{*} \arctan \left(\frac{\chi^{*}}{\chi}\right).
+  \dot{\sigma}^{*} = 2\chi^{*} \text{artanh} \left(\frac{\chi^{*}}{\chi}\right).
 \end{equation*}
 
 Instead of applying the constraint in the total dynamical activity $\chi$, 
@@ -580,8 +580,8 @@ we can apply the constraint in the coarse grained dynamical activity $\chi^{(1)}
 $\chi^{(2)}$. And we get the entropy bound
 
 \begin{align*}
-  \dot{\sigma}^{*}(\chi^{(1)}, \chi^{(2)}) & = 2\chi^{*(1)} \arctan \left(\frac{\chi^{*(1)}}{\chi^{(1)}}\right) \\
-  & + 2\chi^{*(2)} \arctan \left(\frac{\chi^{*(2)}}{\chi^{(2)}}\right),
+  \dot{\sigma}^{*}(\chi^{(1)}, \chi^{(2)}) & = 2\chi^{*(1)} \text{artanh} \left(\frac{\chi^{*(1)}}{\chi^{(1)}}\right) \\
+  & + 2\chi^{*(2)} \text{artanh} \left(\frac{\chi^{*(2)}}{\chi^{(2)}}\right),
 \end{align*}
 where
 
@@ -595,8 +595,8 @@ where
 The new entropy bound can be written as
 
 \begin{align*}
-  \dot{\sigma}^{*}(\chi^{(1)}) &= 2\chi^{*(1)} \arctan \left(\frac{\chi^{*(1)}}{\chi^{(1)}}\right) \\
-  & + 2(\chi^{*} -\chi^{*(1)}) \arctan \left(\frac{(\chi^{*} -\chi^{*(1)}) }{(\chi - \chi^{(1)})}\right).
+  \dot{\sigma}^{*}(\chi^{(1)}) &= 2\chi^{*(1)} \text{artanh} \left(\frac{\chi^{*(1)}}{\chi^{(1)}}\right) \\
+  & + 2(\chi^{*} -\chi^{*(1)}) \text{artanh} \left(\frac{(\chi^{*} -\chi^{*(1)}) }{(\chi - \chi^{(1)})}\right).
 \end{align*}
 
 For $\chi,\chi^{*},\chi^{*(1)}$ and $\chi^{*(2)}$ constants, we get
@@ -608,6 +608,159 @@ For $\chi,\chi^{*},\chi^{*(1)}$ and $\chi^{*(2)}$ constants, we get
 \textbf{Proof:}
 
 \subsection{Finite times}
+
+\subsection{Minimization of the Wasserstein distance, with variable probability distribution}
+Let's consider we do not have acces to the final probability distribution of the physical states, 
+we only have acces to the final probability distribution of the logical states, 
+then we can minimize the Wasserstein distance with respect to the final probability distribution of the physical states $p(i)$,
+with the constraint of the final probability distribution of the logical states $P[M]$. 
+Consider two mesostates $M$ and $M'$, such that $M \neq M'$, and the final probability distribution of the logical states $P_f[M]$ and $P_f[M']$.
+And the transport matrix $\pi_{ij}$, such that $i \in \mathcal{Y}_M$ and $j \in \mathcal{Y}_{M'}$, fullfies
+(this proof consider just two mesostates)
+\begin{align*}
+  \sum_{i,j \in \mathcal{Y}_M} \pi_{ij} +\sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \pi_{ij} & = \sum_{i \in \mathcal{Y}_M} p_f(i) = P_f[M], \\
+ \sum_{i,j \in \mathcal{Y}_{M'}}\pi_{ij} + \sum_{i \in \mathcal{Y}_{M'}} \sum_{j \in \mathcal{Y}_{M}} \pi_{ij} & = \sum_{j \in \mathcal{Y}_{M'}} p_f(j) = P_f[M'].
+\end{align*}
+
+The goal is to minimize the Wasserstein distance with respect to the final probability distribution of the physical states $p_f(i)$ and $p_f(j)$,
+with the constraint of the final probability distribution of the logical states $P_f[M]$ and $P_f[M']$. 
+Hence, we define
+
+\begin{equation*}
+  \mathcal{S} = \{p_f : \sum_{j \in \mathcal{Y}_{M'}} p_f(j) = P_f[M'] \;\forall M'\}
+\end{equation*}
+
+\begin{equation*}
+ \min_{\mathcal{S}}\mathcal{W}(\textbf{p}_0,\textbf{p}_f) \geq \min_{\mathcal{S}} \sum_{i} \sum_{j} d_{G}(i,j) \pi_{ij},
+\end{equation*}
+we can define the minimal distance between the mesostate $M'$ and the microstate $i \in \mathcal{Y}_M$ as
+
+\begin{equation*}
+  d_{G}(i,M') \equiv \min_{j \in \mathcal{Y}_{M'}} d_{G}(i,j),
+\end{equation*}
+and the minimal distance between the mesostate $M$ and the mesostate $M'$ as
+
+\begin{equation*}
+  d_{G}(M,M') \equiv \min_{i \in \mathcal{Y}_{M}} d_{G}(i,M').
+\end{equation*}
+
+It is clear that $d_{G}(i,j) \geq d_{G}(i,M') \geq d_{G}(M,M')$ for all $i \in \mathcal{Y}_M$ and $j \in \mathcal{Y}_{M'}$.
+
+The sum over the cost function can be written as
+
+\begin{align*}
+  \sum_{i,j} d_{G}(i,j) \pi_{ij} & = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} d_{G}(i,j) \pi_{ij},\\
+  & + \sum_{i \in \mathcal{Y}_{M'}} \sum_{j \in \mathcal{Y}_M} d_{G}(i,j) \pi_{ij},  \\
+   &+\sum_{i,j \in \mathcal{Y}_{M'}}d_{G}(i,j) \pi_{ij}, \\
+  & + \sum_{i,j \in \mathcal{Y}_M}d_{G}(i,j)  \pi_{ij}.
+\end{align*}
+
+(Equation 1) 
+\begin{align*}
+  &  \sum_{i,j}  d_{G}(i,j) \pi_{ij} \\
+  & \geq  \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} d_{G}(i,M') \pi_{ij},\\
+  & + \sum_{i \in \mathcal{Y}_{M'}} \sum_{j \in \mathcal{Y}_M} d_{G}(i,M) \pi_{ij},  \\
+  & +  \sum_{i,j \in \mathcal{Y}_M}d_{G}(i,j)  \pi_{ij},  \\
+   &+\sum_{i,j \in \mathcal{Y}_{M'}}d_{G}(i,j) \pi_{ij},\\
+  &=\sum_{i \in \mathcal{Y}_M}d_{G}(i,M') \left(\sum_{j \in \mathcal{Y}_{M'}} \pi_{ij} \right),\\
+  & + \sum_{i \in \mathcal{Y}_{M'}}d_{G}(i,M) \left(\sum_{j \in \mathcal{Y}_M} \pi_{ij} \right),  \\
+  & + \sum_{i,j \in \mathcal{Y}_{M'}}d_{G}(i,j) \pi_{ij}, \\
+  & +  \sum_{i,j \in \mathcal{Y}_M}d_{G}(i,j)  \pi_{ij}.
+\end{align*}
+
+As we have the internal sums greater than zero, we can write the following inequality
+
+\begin{align*}
+  \sum_{i,j}  d_{G}(i,j) \pi_{ij} & \geq d_{G}(M,M') \left(\sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \pi_{ij} + \sum_{i \in \mathcal{Y}_{M'}} \sum_{j \in \mathcal{Y}_M} \pi_{ij}\right),\\
+  & = d_{G}(M,M') |(P_f[M']-P_0[M'])|.
+\end{align*}
+
+Finally, we find a lower bound for the Wasserstein distance with respect to the final probability distribution of the 
+mesostates $P_f[M']$.
+
+The equation (1) can be used to find the probability that corresponds to the optimal transport plan, and it is simple, first
+we define the total probability transported from microstate $i \in \mathcal{Y}_M$ to mesostate $M'$ as
+\begin{equation*}
+  \pi_{i,M'} = \sum_{j \in \mathcal{Y}_{M'}} \pi_{ij}.
+\end{equation*}
+
+And the probability transported from mesostate $M$ to microstate $j \in \mathcal{Y}_{M'}$ as
+\begin{equation}
+  \pi_{M,j} = \sum_{i \in \mathcal{Y}_{M}} \pi_{ij}.
+\end{equation}
+
+Then, if $i\in \mathcal{Y}_M$ and $j \in \mathcal{Y}_{M'}$, then $\pi_{ij} = 0$ if $d_{G}(i,j) > d_{G}(i,M')$ 
+and we have that the total probability transported from $i$ to $M'$ is $\pi_{i,M'}$ using only the shortest path. For any pair of microstates $i \in \mathcal{Y}_M$ and $j \in \mathcal{Y}_{M'}$, 
+we can find the pair $(i,j)$ such that $d_{G}(i,j) = d_{G}(i,M')$. We can find the optimal distribution of the probability $\pi_{ij}$ that minimizes the Wasserstein distance,
+by transporting the probability $\pi_{i,M'}$ from $i$ to $j$,
+where $j \in \mathcal{Y}_{M'}$ is the microstate that minimizes the distance $d_{G}(i,j) = d_{G}(i,M')$ and the optimal distribution for 
+a microstate $j \in \mathcal{Y}_{M'}$ is given by the sum
+
+\begin{align*}
+  &\sum_{i}\pi_{ij}  = p^{*}_{f}(j) \\
+  & \sum_{i \in \mathcal{Y}_M} \pi_{ij} + \sum_{i \in \mathcal{Y}_M'} \pi_{ij}  = p^{*}_{f}(j) \\
+  & \pi_{M,j} + \sum_{i \in \mathcal{Y}_M'} \pi_{ij}  = p^{*}_{f}(j).
+\end{align*}
+
+And similarly, for a microstate $j \in \mathcal{Y}_M$ we have the sum
+
+\begin{align*}
+  &\sum_{i}\pi_{ij}  = p^{*}_{f}(j) \\
+  & \sum_{i \in \mathcal{Y}_M'} \pi_{ij} + \sum_{i \in \mathcal{Y}_M} \pi_{ij}  = p^{*}_{f}(j) \\
+  & \pi_{M',j} + \sum_{i \in \mathcal{Y}_M} \pi_{ij}  = p^{*}_{f}(j).
+\end{align*}
+
+\subsection{More mesostates}
+If we consider more than two mesostates, we can find the optimal transport plan by 
+considering the optimal transport plan between each pair of mesostates $M$ and $M'$,
+we can write
+
+\begin{align*}
+  \sum_{i,j}d_{G}(i,j) \pi_{ij} & = \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} d_{G}(i,j) \pi_{ij}, \\
+   & + \sum_{M=M'} \sum_{i,j \in \mathcal{Y}_M} d_{G}(i,j) \pi_{ij}.
+\end{align*}
+
+Thus
+
+\begin{align*}
+  \sum_{i,j}d_{G}(i,j) \pi_{ij} & \geq \sum_{M\neq M'} \sum_{i \in \mathcal{Y}_M}  d_{G}(i,M') \pi_{i,M'},\\
+  & + \sum_{M=M'} \sum_{i,j \in \mathcal{Y}_{M}} d_{G}(i,M) \pi_{ij},\\
+\end{align*}
+
+And finally we can write the lower bound for the Wasserstein distance as
+
+\begin{equation*}
+  \sum_{i,j}d_{G}(i,j) \pi_{ij} \geq \sum_{M\neq M'}   d_{G}(M,M') \pi_{M,M'},
+\end{equation*}
+where
+
+\begin{equation*}
+  \pi_{M,M'} = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \pi_{ij}.
+\end{equation*}
+
+1. Regla de transporte óptimo (fronteras y caminos más cortos)
+
+Para cualquier par de mesostados distintos $M \neq M'$ y cualquier microestado inicial $i \in \mathcal{Y}_M$:
+Si un nodo $j \in \mathcal{Y}_{M'}$ no alcanza la distancia mínima $d_G(i, M') \equiv \min_{j' \in \mathcal{Y}_{M'}} d_G(i, j')$, 
+entonces en el óptimo necesariamente $\pi_{ij}^* = 0$. Toda la masa $\pi_{i, M'}^*$ 
+se deposita en los nodos frontera de $\mathcal{Y}_{M'}$ que minimizan 
+la distancia desde $i$ (a lo largo de un camino más corto de longitud $d_G(i, M')$). Si existe más de un minimizador $j^* \in \mathcal{Y}_{M'}$, la masa puede repartirse arbitrariamente entre ellos sin alterar el costo.
+
+
+2. Fórmula cerrada para la distribución final óptima $p_f^*(j)$
+
+
+Para cualquier microestado $j \in \mathcal{Y}_{M'}$, la probabilidad final óptima es la suma de lo que 
+permaneció en su propio mesostado $\mathcal{Y}_{M'}$ más todo lo que llegó desde los 
+demás mesostados 
+\begin{equation*}
+M \neq M':p_f^*(j) = \sum_{i} \pi_{ij}^* = \sum_{i \in \mathcal{Y}_{M'}} \pi_{ij}^* + \sum_{M \neq M'} \pi_{M, j}^*
+\end{equation*}
+
+%\begin{equation*}
+ % \min_{\mathcal{S}}\mathcal{W}(\textbf{p}_0,\textbf{p}_f) \geq d_{G}(M,M')P_f[M'].
+%\end{equation*}
+
 
 
 \section{Cross-referencing}
