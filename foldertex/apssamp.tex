@@ -738,21 +738,22 @@ where
   \pi_{M,M'} = \sum_{i \in \mathcal{Y}_M} \sum_{j \in \mathcal{Y}_{M'}} \pi_{ij}.
 \end{equation*}
 
-1. Regla de transporte óptimo (fronteras y caminos más cortos)
+1. Optimal transport protocol
 
-Para cualquier par de mesostados distintos $M \neq M'$ y cualquier microestado inicial $i \in \mathcal{Y}_M$:
-Si un nodo $j \in \mathcal{Y}_{M'}$ no alcanza la distancia mínima $d_G(i, M') \equiv \min_{j' \in \mathcal{Y}_{M'}} d_G(i, j')$, 
-entonces en el óptimo necesariamente $\pi_{ij}^* = 0$. Toda la masa $\pi_{i, M'}^*$ 
-se deposita en los nodos frontera de $\mathcal{Y}_{M'}$ que minimizan 
-la distancia desde $i$ (a lo largo de un camino más corto de longitud $d_G(i, M')$). Si existe más de un minimizador $j^* \in \mathcal{Y}_{M'}$, la masa puede repartirse arbitrariamente entre ellos sin alterar el costo.
-
-
-2. Fórmula cerrada para la distribución final óptima $p_f^*(j)$
+For any pair of mesostates $M \neq M'$ and any initial microstate $i \in \mathcal{Y}_M$:
+If a node $j \in \mathcal{Y}_{M'}$ does not reach the minimum distance $d_G(i, M') \equiv \min_{j' \in \mathcal{Y}_{M'}} d_G(i, j')$, 
+then in the optimum necessarily $\pi_{ij}^* = 0$. All the mass $\pi_{i, M'}^*$ 
+is deposited on the boundary nodes of $\mathcal{Y}_{M'}$ that minimize 
+the distance from $i$ (along a shortest path of length $d_G(i, M')$). If there is more than one minimizer $j^* \in \mathcal{Y}_{M'}$, the mass can be distributed arbitrarily among them without changing the cost.
 
 
-Para cualquier microestado $j \in \mathcal{Y}_{M'}$, la probabilidad final óptima es la suma de lo que 
-permaneció en su propio mesostado $\mathcal{Y}_{M'}$ más todo lo que llegó desde los 
-demás mesostados 
+
+2. Optimal final distribution $p_f^*(j)$
+
+
+For any microstate $j \in \mathcal{Y}_{M'}$, the optimal final probability is the sum of what 
+remained in its own mesostate $\mathcal{Y}_{M'}$ plus all that arrived from the 
+other mesostates 
 \begin{equation*}
 M \neq M':p_f^*(j) = \sum_{i} \pi_{ij}^* = \sum_{i \in \mathcal{Y}_{M'}} \pi_{ij}^* + \sum_{M \neq M'} \pi_{M, j}^*
 \end{equation*}
