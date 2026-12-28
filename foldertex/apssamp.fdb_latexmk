@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex apssamp"] 0 "apssamp.aux" "apssamp.bbl" "apssamp" 1798051883 -1
+["bibtex apssamp"] 1798495955 "apssamp.aux" "apssamp.bbl" "apssamp" 1798495957 0
   "./apssamp.bib" 1796303611 13050 2ca1760567648a5bc4744e3a792261b9 ""
-  "./apssampNotes.bib" 1798051882 104 4d8bb863c86f3d7b03a471e9d4707f34 ""
+  "./apssampNotes.bib" 1798495956 104 4d8bb863c86f3d7b03a471e9d4707f34 ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/bibtex/bst/revtex/apsrev4-2.bst" 1685674058 69609 e9dea59f0e753ccda3ddc8f5806d846d ""
-  "apssamp.aux" 1798051882 5142 7887e6a60ffd94540fa365e9a648634e "pdflatex"
+  "apssamp.aux" 1798495956 5294 51d9a19821b7d9f50445515470943bfd "pdflatex"
   (generated)
   "apssamp.bbl"
   "apssamp.blg"
   (rewritten before read)
-["pdflatex"] 1798051881 "c:/Users/kozuk/Desktop/doctorado/proyectodoc1/foldertex/apssamp.tex" "apssamp.pdf" "apssamp" 1798051883 0
+["pdflatex"] 1798495955 "c:/Users/kozuk/Desktop/doctorado/proyectodoc1/foldertex/apssamp.tex" "apssamp.pdf" "apssamp" 1798495957 0
   "C:/Users/kozuk/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1796303722 352786 30010773f278903de724310962571efe ""
   "C:/Users/kozuk/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1697553520 24175185 26ab64e8e8140de3f980d7dbf7627d48 ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1233951848 1120 1e8878807317373affa7f7bba4cf2f6a ""
@@ -62,6 +62,7 @@
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb" 1247596667 37912 07513ec114ac737ab54cea0152f4424b ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1247596667 36281 c355509802a035cadc5f15869451dcee ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1247596667 36094 798f80770b3b148ceedd006d487db67c ""
+  "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb" 1247596666 36912 b448ef9ad9d7228ec3c6e71005136d55 ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1247596667 35752 024fb6c41858982481f6968b5fc26508 ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb" 1247596667 31809 8670ca339bf94e56da1fc21c80635e2a ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1247596667 32762 7fee39e011c23b3589931effd97b9702 ""
@@ -102,10 +103,10 @@
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/tex/latex/tools/bm.sty" 1686255640 13231 df28b16cc1506f657b947b66cabad463 ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/tex/latex/tools/dcolumn.sty" 1686255640 2758 e40d567548bec26177b312c119fdc7ce ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
-  "apssamp.aux" 1798051882 5142 7887e6a60ffd94540fa365e9a648634e "pdflatex"
-  "apssamp.bbl" 1797987633 26241 df15bb91324eb1ea3479f600994c76b9 "bibtex apssamp"
-  "apssamp.tex" 1798051880 35931 d4498c77d01d7f5a61377b47fb3c0fbf ""
-  "c:/Users/kozuk/Desktop/doctorado/proyectodoc1/foldertex/apssamp.tex" 1798051880 35931 d4498c77d01d7f5a61377b47fb3c0fbf ""
+  "apssamp.aux" 1798495956 5294 51d9a19821b7d9f50445515470943bfd "pdflatex"
+  "apssamp.bbl" 1798495955 26241 df15bb91324eb1ea3479f600994c76b9 "bibtex apssamp"
+  "apssamp.tex" 1798495953 44596 9c1d8a6d227a1e2277a75b0595d15e71 ""
+  "c:/Users/kozuk/Desktop/doctorado/proyectodoc1/foldertex/apssamp.tex" 1798495953 44596 9c1d8a6d227a1e2277a75b0595d15e71 ""
   (generated)
   "apssamp.aux"
   "apssamp.log"

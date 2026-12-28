@@ -762,7 +762,175 @@ M \neq M':p_f^*(j) = \sum_{i} \pi_{ij}^* = \sum_{i \in \mathcal{Y}_{M'}} \pi_{ij
  % \min_{\mathcal{S}}\mathcal{W}(\textbf{p}_0,\textbf{p}_f) \geq d_{G}(M,M')P_f[M'].
 %\end{equation*}
 
+\section{Variational approach for the minimization}
+Previously we show that we can minimize the Wasserstein distance with 
+respect to the final probability distribution of the physical states $p_f(i)$,
+with the constraint of the final probability distribution of the logical states $P_f[M]$.
+Achieving the minimum Wasserstein distance is equivalent to minimizing the dynamical activity $\chi$,
+which is equivalent to minimizing the entropy production rate $\dot{\sigma}$.
+In this section, we consider the variational approach to minimize the entropy
+production $\Sigma$ with respect to the transition rates $W_{ij}(\lambda,t)$ depending on the control parameter $\lambda(t)$,
+with the constraints of the temporal evolution of the probability distribution $p(i)$ and 
+the terminal cost function $K(p(t_{f}))$ such that
+(Terminal cost is the name given to the cost function in the Bolza problem.
+The Bolza form consists of a variational problem with free endpoint.)
+\begin{equation*}
+    \sum_{i \in \mathcal{Y}_M} p_{t_f}(i) = P_f[M] \hspace{2mm} \forall M.
+\end{equation*}
 
+The functional we have to minimize is given by
+
+\begin{equation}
+   J[\lambda(t)] = \int_{t_0}^{t_f} dt \dot{\sigma} + \vec{\pi}^{T} (d_{t}\vec{p}(t) - W(\lambda(t))\vec{p}) + \sum_{M} \mu_M K_{M}(p(t_{f})),
+  \label{functional1}
+  \end{equation}
+where $\vec{\pi}$ is the vector of Lagrange multipliers associated with the temporal evolution of the probability distribution $p(i)$, and $\mu_M$ is the Lagrange multiplier 
+associated with the terminal cost function $K_{M}(t_{f})$ given by
+
+\begin{equation*}
+K_{M}(p(t_{f})) = \sum_{i \in \mathcal{Y}_M} p_{t_f}(i) - P_f[M].
+\end{equation*}
+
+And the Lagrangian is given by
+
+\begin{equation*}
+  \mathcal{L}(\vec{p},\vec{\pi},\lambda) = \dot{\sigma} + \vec{\pi}^{T} (d_{t}\vec{p}(t) - W(\lambda(t))\vec{p}),
+\end{equation*}
+
+If we apply a first variation of the control parameter $\lambda(t)$, 
+
+\begin{equation*}
+  \lambda(t) \rightarrow \lambda^{*}(t) + \epsilon  h(t),
+\end{equation*}
+
+where $\epsilon$ is a small parameter and $h(t)$ is an arbitrary function, 
+and $\lambda^{*}(t)$ is the optimal control parameter.
+Then the probabilities will change as
+
+\begin{equation*}
+   p(i,t) \rightarrow p^{*}(i,t) + \epsilon  \eta (i,t),
+\end{equation*}
+such that $\eta(i,t)$ is the variation of the probability distribution $p(i,t)$, 
+and $p^{*}(i,t)$ is the optimal probability distribution. ($\eta(i,t_0) = 0$)
+
+Applying the first variation to the functional $J[\lambda(t)]$ we get
+
+\begin{equation*}
+    \delta J[\lambda(t)] = J[\lambda^{*}(t) + \epsilon  h(t)] - J[\lambda^{*}(t)] =  \delta J|_{\lambda^{*}}(h)\epsilon + \mathcal{O}(\epsilon^2) .
+\end{equation*}
+
+If we consider the Hamiltonian defined as
+
+\begin{equation*}
+  \mathcal{H}(\vec{p},\vec{\pi},\lambda) = \vec{\pi}^{T}  W(\lambda(t))\vec{p} - \mathcal{L},
+\end{equation*}
+the functional can be written as
+
+\begin{equation*}
+  J[\lambda(t)] = \int_{t_0}^{t_f} dt \left( \vec{\pi}^{T} d_{t}\vec{p}(t) - \mathcal{H}(\vec{p},\vec{\pi},\lambda) \right) + \sum_{M} \mu_M K_{M}(p(t_{f})).
+\end{equation*}
+
+And we will have three variations,
+
+\begin{equation*}
+  K_{M}(p(t_{f})) - K_{M}(p^{*}(t_{f})) \approx  \left(\frac{\partial K_{M}}{\partial \vec{p}}\right)^{T}\Big|_{t_f} \vec{\eta}(t_{f}) \epsilon.
+\end{equation*}
+
+The Hamiltonian variation is given by
+
+\begin{align*}
+  \mathcal{H}(\vec{p},\vec{\pi},\lambda) & - \mathcal{H}(\vec{p}^{*},\vec{\pi}^{*},\lambda^{*})  \approx \left(\frac{\partial \mathcal{H}}{\partial \vec{p}}\right)^{T}\Big|_{t} \vec{\eta}(t) \epsilon \\
+  & + \left(\frac{\partial \mathcal{H}}{\partial \lambda}\right)\Big|_{t} h(t) \epsilon.
+\end{align*}
+
+And the variation of the term $\vec{\pi}^{T} d_{t}\vec{p}(t)$ is given by
+
+\begin{align*}
+  \int_{t_0}^{t_f} \vec{\pi}^{T} d_{t}\vec{p}(t) & - \vec{\pi}^{T} d_{t}\vec{p}^{*}(t) \approx \vec{\pi}^{T}\cdot (\vec{p}(t) - \vec{p}^{*}(t))\Big|_{t_0}^{t_f} \\
+  & - \int_{t_0}^{t_f} d_{t}\vec{\pi}^{T} \cdot (\vec{p}(t) - \vec{p}^{*}(t)) dt, \\
+    \approx \vec{\pi}^{T}\cdot (\epsilon \vec{\eta}(t_f)) & - \int_{t_0}^{t_f} d_{t}\vec{\pi}^{T} \cdot (\epsilon \vec{\eta}(t)) dt.
+\end{align*}
+
+Finally, we can write the first variation of the functional as
+
+\begin{align*}
+  \delta J_{\lambda^{*}}(h) & = \int_{t_0}^{t_f} dt \left( \left(\vec{p} + \left(\frac{\partial \mathcal{H}}{\partial \vec{p}} \right) \right) ^{T} \vec{\eta} + \left(\frac{\partial \mathcal{H}}{\partial \lambda} \right)h(t) \right) \\
+  &+ \left( \sum_{M}\mu_{M}\left( \frac{\partial K_{M}}{\partial \vec{p}} \right)^{T}\Big|_{t_f} + \vec{\pi}(t_f)\right) \vec{\eta}(t_f). \\
+\end{align*}
+
+The Pontryagin's maximum principle states that the optimal control $\lambda^{*}(t)$ maximizes the Hamiltonian $\mathcal{H}(\vec{p},\vec{\pi},\lambda)$, and the optimal trajectory $\vec{p}^{*}(t)$ and $\vec{\pi}^{*}(t)$ satisfy the Hamiltonian equations
+
+\begin{equation*}
+  d_{t}\vec{p}^{*}(t) = \frac{\partial \mathcal{H}}{\partial \vec{\pi}}, \hspace{2mm} d_{t}\vec{\pi}^{*}(t) = -\frac{\partial \mathcal{H}}{\partial \vec{p}}.
+\end{equation*}
+
+With the transversality condition 
+
+\begin{equation*}
+  \sum_{M}\mu_{M}\left(\frac{\partial K_{M}}{\partial \vec{p}}\right)^{T}\Big|_{t_f} + \vec{\pi}^{*}(t_f) = 0 \hspace{5mm} 
+\end{equation*}
+
+And the constraints
+\begin{equation*}
+    \frac{\partial \mathcal{H}}{\partial \lambda}= 0, \hspace{5mm}     \frac{\partial^{2} \mathcal{H}}{\partial \lambda^{2}} > 0.
+\end{equation*}
+
+We find that the problem of minimizing the entropy production with respect to the transition rates $W_{ij}(\lambda,t)$ depending on the control parameter $\lambda(t)$,
+is equivalent to solving the Hamiltonian equations with the transversality condition and the constraints of the Pontryagin's maximum principle.
+
+If we write the entropy production rate
+
+\begin{align*}
+  \dot{\sigma} & = \sum_{i,j} W_{ij}p(j) \ln{\left(\frac{W_{ij}p(j)}{W_{ji}p(i)}\right)},\\
+  & = \sum_{i,j} W_{ij}p(j) \ln{\left(\frac{W_{ij}}{W_{ji}}\right)} + \sum_{i,j} W_{ij}p(j) \ln{\left(\frac{p(j)}{p(i)}\right)},\\
+  & = \sum_{i,j} W_{ij}p(j) \ln{\left(\frac{W_{ij}}{W_{ji}}\right)} - \vec{\dot{p}}^T \ln \vec{p}
+\end{align*}
+
+If we consider the more general of transistion rates $W_{ij}(\lambda,t)$, 
+
+\begin{equation*}
+  \ln{\left(\frac{W_{ij}}{W_{ji}}\right)} = - (\Phi_{i}(\lambda) - \Phi_{j}(\lambda)) + a_{ij}(\lambda),
+\end{equation*}
+where $\Phi_{i}$ is the Massieu potential of the state $i$, and $a_{ij}(\lambda,t)$ is the antisymmetric part of the transition rates(Non conservative), which depends on the control parameter $\lambda(t)$.
+Then we can write the entropy production rate using the vector notation $\vec{\Phi}= (\Phi_{1}, \Phi_{2}, \ldots, \Phi_{n})$ and $(A_{nc})_{ij} = a_{ij}(\lambda)$.
+
+\begin{align*}
+  \dot{\sigma} & = \sum_{i,j} W_{ij}p(j) \ln{\left(\frac{W_{ij}}{W_{ji}}\right)} - \vec{\dot{p}}^T \ln \vec{p} \\
+  & = - (\vec{\Phi}(\lambda))^T\vec{p} + \textbf{1}^{T}( \hat{W} \odot A_{nc}(\lambda) ) \vec{p}  - \vec{\dot{p}}^T \ln \vec{p},
+\end{align*}
+where $\odot$ is the Hadamard product, and $\hat{W}$ is the matrix of transition rates $W_{ij}$. Also, we can write the entropy production rate 
+
+\begin{equation*}
+  \dot{\sigma} = \mathbf{1}^T \big(\hat{W} \odot \ln(\hat{W} \oslash \hat{W}^T)\big) \boldsymbol{p}\;-\, (W\boldsymbol{p})^T \ln \boldsymbol{p},
+\end{equation*}
+with the Hadamard division $\oslash$ and the transpose of the matrix of transition rates $\hat{W}^T$.
+
+The Hamiltonian is given by
+
+\begin{equation*}
+  \mathcal{H}(\vec{p},\vec{\pi},\lambda) = (\vec{\pi} + \vec{\Phi}(\lambda) + \ln(\vec{p}) )^{T}  \hat{W}\vec{p} - \textbf{1}^{T}( \hat{W} \odot A_{nc}(\lambda) ) \vec{p} .
+\end{equation*}
+
+The derivations 
+
+\begin{align*}
+  \frac{\partial \mathcal{H}}{\partial \vec{p}} & = \hat{W}^{T}(\vec{\pi} + \vec{\Phi}(\lambda) + \ln(\vec{p}) ),\\
+  & - (( \hat{W} \odot A_{nc}(\lambda) )^{T}\textbf{1}) + (\hat{W}\vec{p})\oslash \vec{p},\\
+  \frac{\partial \mathcal{H}}{\partial \lambda} & = (\vec{\pi} + \vec{\Phi}(\lambda) + \ln(\vec{p}) )^{T}  \left(\frac{\partial \hat{W}}{\partial \lambda}\vec{p}\right) \\
+  &- \left(\textbf{1}^{T}( \frac{\partial \hat{W}}{\partial \lambda} \odot A_{nc}(\lambda) )\right)\vec{p},\\
+  & - \left(\textbf{1}^{T}( \hat{W} \odot \frac{\partial A_{nc}(\lambda)}{\partial \lambda} )\right)\vec{p}  + \left(\frac{\partial \vec{\Phi}}{\partial \lambda}\right)^T \hat{W}\vec{p} = 0,\\
+  d_t \vec{p}& = \hat{W}(\lambda)\vec{p}.
+\end{align*}
+
+\begin{equation*}
+  d_t \vec{p} = \hat{W}(\lambda)\vec{p}.
+\end{equation*}
+
+And the transversality condition is given by
+
+\begin{equation*}
+  \pi_{i}(t_f)= - \mu_{M} \hspace{5mm} \forall i \in \mathcal{Y}_M.
+\end{equation*}
 
 \section{Cross-referencing}
 
