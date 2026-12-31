@@ -932,6 +932,150 @@ And the transversality condition is given by
   \pi_{i}(t_f)= - \mu_{M} \hspace{5mm} \forall i \in \mathcal{Y}_M.
 \end{equation*}
 
+
+If we consider more reservoirs, we will have 
+The total transition rate matrix as the sum of the individual bath generators:
+\begin{equation*}
+\hat{W}(\lambda) = \sum_{\nu} \hat{W}^{(\nu)}(\lambda), \qquad W_{ij}(\lambda) = \sum_{\nu} W_{ij}^{(\nu)}(\lambda).$$Local detailed balance holds separately for each bath $\nu$:$$\ln\!\left(\frac{W_{ij}^{(\nu)}}{W_{ji}^{(\nu)}}\right) = -\big(\Phi_i^{(\nu)}(\lambda) - \Phi_j^{(\nu)}(\lambda)\big) + a_{ij}^{(\nu)}(\lambda),
+\end{equation*}
+where $\Phi_i^{(\nu)}$ is the Massieu potential of state $i$ with respect to bath $\nu$, and $a_{ij}^{(\nu)}(\lambda)$ is the antisymmetric part of the transition rates (non-conservative) for bath $\nu$, 
+which depends on the control parameter $\lambda(t)$. The entropy production rate
+can be written as
+
+\begin{align*}
+\dot{\sigma} & = -\sum_\nu \big(\vec{\Phi}^{(\nu)}(\lambda)\big)^T \hat{W}^{(\nu)}(\lambda)\vec{p} \\
+& + \sum_\nu \mathbf{1}^T \big(\hat{W}^{(\nu)}(\lambda) \odot A_{nc}^{(\nu)}(\lambda)\big)\vec{p} \\
+&  - (\hat{W}(\lambda)\vec{p})^T \ln\vec{p}.
+\end{align*}
+
+If we consider multiple control parameters $\vec{\lambda}(t)$, the optimality condition becomes
+
+\begin{equation*}
+  \nabla_{\vec{\lambda}} \mathcal{H} = 0.
+\end{equation*}
+
+\section{Toy Model}
+We study a toy model system, considering three quantum dots, each quantum dot has two states, 
+the ground state and the excited state. The quantum dots consist in the physical bits
+and the logical bits are the mesostates $M = 0$, $M=1$, where the mesostate are defined
+by a system of majority voting, such that if two or more quantum dots are in the excited state, 
+then the logical bit is $M=1$, otherwise the logical bit is $M=0$. If i denoted 
+the physical states of the quantum dots for $|L,R,D\rangle$, such that $L,R,D = 0,1$, then we will have
+8 posible physical states, and two logical states. The states are given by the following table:
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|c|c|c|c|}
+    \hline
+    $L$ & $R$ & $D$ & $M$ \\
+    \hline
+    0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    0 & 1 & 0 & 0 \\
+    0 & 1 & 1 & 1 \\
+    1 & 0 & 0 & 0 \\
+    1 & 0 & 1 & 1 \\
+    1 & 1 & 0 & 1 \\
+    1 & 1 & 1 & 1 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The Hamiltonian describing the three quantum dots is given by
+
+\begin{equation*}
+  H = \sum_{i=L,R,D} \epsilon_i n_i + \sum_{i,j=L,R,D} U_{ij} n_i n_j,
+\end{equation*}
+(We assume the intradot Coulomb interaction is big enough to avoid double occupation of the quantum dots).
+The quantum dots $L$ and $R$ are coupled to thermal reservoirs at temperature $T$, with 
+chemical potentials $\mu_L$ and $\mu_R$, respectively. The quantum dot $D$ is coupled to two thermal reservoirs at temperature $T$ 
+and chemical potential $\mu_{D_1}$ and $\mu_{D_2}$. 
+The tunneling rates between the quantum dots and the reservoirs are denoted by $\Gamma_L$, $\Gamma_R$, and $\Gamma_D$, respectively.
+
+We can note that 
+
+\begin{align*}
+  P[0] & = p(0,0,0) + p(0,0,1) + p(0,1,0) + p(1,0,0), \\
+  P[1] & = p(0,1,1) + p(1,0,1) + p(1,1,0) + p(1,1,1).
+\end{align*}
+
+The probability distribution of the physcal state is governed
+by the master equation
+
+\begin{equation*}
+  d_t \vec{p}(t) = \hat{W}(\vec{\lambda}(t))\vec{p}(t),
+\end{equation*}
+
+Where the control is applied to the energies of the quantum dots $\epsilon_i(\vec{\lambda}_{i}(t))$, and we can write
+the energy of the states $|LRD\rangle$ as function of the occupation numbers $n_i$ of the quantum dots, such that 
+$n_i = 0,1$ for $i=L,R,D$, and the energies are given by 
+
+\begin{equation*}
+  E_{l,r,d} = \epsilon_L(\lambda_l)l + \epsilon_R(\lambda_r)r + \epsilon_D(\lambda_d)d + U_{LR}lr + U_{LD}ld + U_{RD}rd.
+\end{equation*}
+
+The transition matrix is composed by the transitions of the reservoirs, such that $\hat{W}(\vec{\lambda}(t)) = \hat{W}_L(\lambda_l(t)) + \hat{W}_R(\lambda_r(t)) + \hat{W}_{D_{1}}(\lambda_d(t)) + \hat{W}_{D_{2}}(\lambda_d(t)) $.
+For pedagogical reasons, we write the transition matrix $\hat{W}_L(\lambda_l(t))$ in the basis $$\{|000\rangle, |001\rangle, |010\rangle, |011\rangle, |100\rangle, |101\rangle, |110\rangle, |111\rangle\}$$
+using the tunneling rates $\Gamma_L$, $\Gamma_R$, and $\Gamma_D$ and the Fermi-Dirac distribution $f_i(x) = 1/(1 + e^{x-\mu_i})$ as
+
+%¿como puedo escribir esta matriz en doble columna?
+%¿me puedes dar la respuesta en latex para que la pueda poner en doble columna?
+($\bar{U}_{L} = U_{LD} + U_{LR}$)
+($\bar{f}_{l}(\epsilon_l) = 1- f_l(\epsilon_l)$)
+\begin{widetext}
+\begin{align*}
+ & \hat{W}_l(\lambda_l(t)) = \\
+  & \begin{pmatrix}
+    -\gamma_l f_l(\epsilon_l ) & 0 & 0 & 0 & \gamma_l f_l(\epsilon_l ) & 0 & 0 & 0 \\
+    0 & -\gamma_l f_l(\epsilon_l+ U_{LD} ) & 0 & 0 & 0 & \gamma_l f_l(\epsilon_l+ U_{LD} ) & 0 & 0 \\
+    0 & 0 & -\gamma_l f_l(\epsilon_l + U_{LR} ) & 0 & 0 & 0 & \gamma_l f_l(\epsilon_l + U_{LR} ) & 0 \\
+    0 & 0 & 0 & -\gamma_l f_l(\epsilon_l + \bar{U}_{L} ) & 0 & 0 & 0 & \gamma_l f_l(\epsilon_l + \bar{U}_{L} ) \\
+    \gamma_l \bar{f}_{l}(\epsilon_l ) & 0 & 0 & 0 & -\gamma_l \bar{f}_{l}(\epsilon_l ) & 0 & 0 & 0 \\
+    0 & \gamma_l \bar{f}_{l}(\epsilon_l + U_{LD} ) & 0 & 0 & 0 & -\gamma_l \bar{f}_{l}(\epsilon_l + U_{LD} ) & 0 & 0 \\
+    0 & 0 & \gamma_l \bar{f}_{l}(\epsilon_l + U_{LR} ) & 0 & 0 & 0 & -\gamma_l \bar{f}_{l}(\epsilon_l + U_{LR} ) & 0 \\
+    0 & 0 & 0 &  \gamma_l \bar{f}_{l}(\epsilon_l + \bar{U} ) & 0 & 0 & 0 & -\gamma_l \bar{f}_{l}(\epsilon_l + \bar{U} )
+\end{pmatrix}
+\end{align*}
+\end{widetext}
+
+($\bar{U}_{R} = U_{RD} + U_{LR}$)
+($\bar{f}_{r}(\epsilon_r) = 1- f_r(\epsilon_r)$)
+\begin{widetext}
+\begin{align*}
+ & \hat{W}_r(\lambda_r(t)) = \\
+  & \begin{pmatrix}
+    -\gamma_r f_r(\epsilon_r ) & 0 & \gamma_r f_r(\epsilon_r ) & 0 & 0 & 0 & 0 & 0 \\
+    0 & -\gamma_r f_r(\epsilon_r+ U_{RD} )  & 0 & \gamma_r f_r(\epsilon_r+ U_{RD} )  & 0 & 0 & 0 & 0 \\
+    \gamma_r \bar{f}_r(\epsilon_r ) & 0 & -\gamma_r \bar{f}_r(\epsilon_r ) & 0 & 0 & 0 & 0 & 0 \\
+    0 & \gamma_r \bar{f}_r(\epsilon_r + U_{RD} ) & 0 & -\gamma_r \bar{f}_r(\epsilon_r + U_{RD} ) & 0 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & -\gamma_r f_r(\epsilon_r+ U_{LR} )  & 0 & \gamma_r f_r(\epsilon_r+ U_{LR} ) & 0 \\
+    0 & 0 & 0 & 0 & 0 & -\gamma_r f_r(\epsilon_r+ \bar{U}_R )  & 0 & \gamma_r f_r(\epsilon_r+ \bar{U} )  \\
+    0 & 0 & 0 & 0 & \gamma_r \bar{f}_{r}(\epsilon_r + U_{LR} ) & 0 & -\gamma_r \bar{f}_{r}(\epsilon_r + U_{LR} ) & 0 \\
+    0 & 0 & 0 &   & 0 & \gamma_r \bar{f}_{r}(\epsilon_r + \bar{U} ) & 0 & -\gamma_r \bar{f}_{r}(\epsilon_r + \bar{U} )
+\end{pmatrix}
+\end{align*}
+\end{widetext}
+
+(This counts for both reservoirs $D_1$ and $D_2$)
+($\bar{U}_{D} = U_{RD} + U_{LD}$)
+($\bar{f}_{d}(\epsilon_d) = 1- f_d(\epsilon_d)$)
+\begin{widetext}
+\begin{align*}
+ & \hat{W}_d(\lambda_d(t)) = \\
+  & \begin{pmatrix}
+    -\gamma_d f_d(\epsilon_d ) & \gamma_d f_d(\epsilon_d )  & 0 & 0 & 0 & 0 & 0 & 0 \\
+    \gamma_d \bar{f}_d(\epsilon_d ) & -\gamma_d \bar{f}_d(\epsilon_d ) & 0 & 0  & 0 & 0 & 0 & 0 \\
+    0 & 0 & -\gamma_d f_d(\epsilon_d + U_{RD} ) & \gamma_d f_d(\epsilon_d + U_{RD} ) & 0 & 0 & 0 & 0 \\
+    0 & 0 & \gamma_d \bar{f}_d(\epsilon_d + U_{RD} ) & -\gamma_d \bar{f}_d(\epsilon_d + U_{RD} ) & 0 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & -\gamma_d f_d(\epsilon_d+ U_{LD} )  & \gamma_d f_d(\epsilon_d+ U_{LD} ) & 0 & 0 \\
+    0 & 0 & 0 & 0 & \gamma_d \bar{f}_d(\epsilon_d+ U_{LD} ) & -\gamma_d \bar{f}_d(\epsilon_d+ U_{LD} ) & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0 & 0 & -\gamma_d f_{d}(\epsilon_d + \bar{U}_{D} ) & \gamma_d f_{d}(\epsilon_d + \bar{U}_{D} ) \\
+    0 & 0 & 0 &   & 0 & 0 & \gamma_d \bar{f}_{d}(\epsilon_d + \bar{U}_{D} ) & -\gamma_d \bar{f}_{d}(\epsilon_d + \bar{U}_{D} )
+\end{pmatrix}
+\end{align*}
+\end{widetext}
+
+
 \section{Cross-referencing}
 
 

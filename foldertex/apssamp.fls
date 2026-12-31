@@ -122,9 +122,6 @@ INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmti9.tfm
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx9.tfm
 OUTPUT apssamp.pdf
 INPUT C:\Users\kozuk\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
-INPUT .\apssamp.bbl
-INPUT .\apssamp.bbl
-INPUT apssamp.bbl
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmmi9.tfm
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmsy9.tfm
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\cmextra\cmex9.tfm
@@ -132,6 +129,9 @@ INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\sym
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\cmextra\cmmib9.tfm
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\cmextra\cmbsy9.tfm
+INPUT .\apssamp.bbl
+INPUT .\apssamp.bbl
+INPUT apssamp.bbl
 INPUT apssamp.aux
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx10.pfb
 INPUT C:\Users\kozuk\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx10.pfb

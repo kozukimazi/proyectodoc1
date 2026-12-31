@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex apssamp"] 1798495955 "apssamp.aux" "apssamp.bbl" "apssamp" 1798495957 0
+["bibtex apssamp"] 1798674289 "apssamp.aux" "apssamp.bbl" "apssamp" 1798678747 0
   "./apssamp.bib" 1796303611 13050 2ca1760567648a5bc4744e3a792261b9 ""
-  "./apssampNotes.bib" 1798495956 104 4d8bb863c86f3d7b03a471e9d4707f34 ""
+  "./apssampNotes.bib" 1798678746 104 4d8bb863c86f3d7b03a471e9d4707f34 ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/bibtex/bst/revtex/apsrev4-2.bst" 1685674058 69609 e9dea59f0e753ccda3ddc8f5806d846d ""
-  "apssamp.aux" 1798495956 5294 51d9a19821b7d9f50445515470943bfd "pdflatex"
+  "apssamp.aux" 1798678746 5368 9557a87db498c78d452c14139b40c7cf "pdflatex"
   (generated)
   "apssamp.bbl"
   "apssamp.blg"
   (rewritten before read)
-["pdflatex"] 1798495955 "c:/Users/kozuk/Desktop/doctorado/proyectodoc1/foldertex/apssamp.tex" "apssamp.pdf" "apssamp" 1798495957 0
-  "C:/Users/kozuk/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1796303722 352786 30010773f278903de724310962571efe ""
+["pdflatex"] 1798678745 "c:/Users/kozuk/Desktop/doctorado/proyectodoc1/foldertex/apssamp.tex" "apssamp.pdf" "apssamp" 1798678747 0
+  "C:/Users/kozuk/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1798639462 352786 30010773f278903de724310962571efe ""
   "C:/Users/kozuk/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1697553520 24175185 26ab64e8e8140de3f980d7dbf7627d48 ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1233951848 1120 1e8878807317373affa7f7bba4cf2f6a ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm" 1233951848 1124 14ccf5552bc7f77ca02a8a402bea8bfb ""
@@ -103,10 +103,10 @@
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/tex/latex/tools/bm.sty" 1686255640 13231 df28b16cc1506f657b947b66cabad463 ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/tex/latex/tools/dcolumn.sty" 1686255640 2758 e40d567548bec26177b312c119fdc7ce ""
   "C:/Users/kozuk/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
-  "apssamp.aux" 1798495956 5294 51d9a19821b7d9f50445515470943bfd "pdflatex"
-  "apssamp.bbl" 1798495955 26241 df15bb91324eb1ea3479f600994c76b9 "bibtex apssamp"
-  "apssamp.tex" 1798495953 44596 9c1d8a6d227a1e2277a75b0595d15e71 ""
-  "c:/Users/kozuk/Desktop/doctorado/proyectodoc1/foldertex/apssamp.tex" 1798495953 44596 9c1d8a6d227a1e2277a75b0595d15e71 ""
+  "apssamp.aux" 1798678746 5368 9557a87db498c78d452c14139b40c7cf "pdflatex"
+  "apssamp.bbl" 1798674290 26241 df15bb91324eb1ea3479f600994c76b9 "bibtex apssamp"
+  "apssamp.tex" 1798678744 52263 c6ec148686aaab65056fa3ea076b7ef5 ""
+  "c:/Users/kozuk/Desktop/doctorado/proyectodoc1/foldertex/apssamp.tex" 1798678744 52263 c6ec148686aaab65056fa3ea076b7ef5 ""
   (generated)
   "apssamp.aux"
   "apssamp.log"
